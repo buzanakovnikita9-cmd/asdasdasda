@@ -1,37 +1,22 @@
-// сохраняем роль
-function setRole(role){
+function choose(role){
   localStorage.setItem("role", role);
-  alert("Роль выбрана: " + role);
+  window.location.href = "task.html";
 }
 
-// проверка роли перед входом в задания
-function checkRoleAccess(){
-  const role = localStorage.getItem("role");
-  if(!role){
-    alert("Сначала выбери роль!");
-    window.location.href = "roles.html";
-  }
+function getRole(){
+  return localStorage.getItem("role");
 }
 
-// прогресс
-function updateProgress(){
-  let done = localStorage.getItem("done") || 0;
-  document.getElementById("progress").innerText = done + "/4";
-}
+function checkAnswer(correct, inputId, nextText){
+  let val = document.getElementById(inputId).value.toLowerCase();
 
-function completeTask(){
-  let done = parseInt(localStorage.getItem("done") || 0);
-  done++;
-  localStorage.setItem("done", done);
-  updateProgress();
-}
-
-// проверка завершения
-function checkFinal(){
-  let done = localStorage.getItem("done") || 0;
-  if(done >= 4){
-    window.location.href = "final.html";
+  if(val.includes(correct)){
+    localStorage.setItem("done", "true");
+    document.getElementById("msg").innerText = nextText;
+    setTimeout(()=>{
+      window.location.href = "final.html";
+    },1500);
   } else {
-    alert("Сначала пройди все задания!");
+    document.getElementById("msg").innerText = "❌ Неверно. Попробуйте снова.";
   }
 }
