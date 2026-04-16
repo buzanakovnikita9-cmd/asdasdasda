@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Задания</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkRoleAccess();updateProgress();">
+
+<nav>
+<div><b>🧩 Задания</b></div>
+<div>
+<a href="index.html">Главная</a>
+<a href="roles.html">Роли</a>
+<a href="tasks.html">Задания</a>
+<a href="final.html">Финал</a>
+</div>
+</nav>
+
+<div class="container">
+
+<div class="card">
+<p>📊 Прогресс: <b id="progress"></b></p>
+</div>
+
+<div class="card">
+<h3>👨‍💻 Программист</h3>
+<p>Исправьте код:</p>
+<code>for i in range(5 print(i)</code>
+<button onclick="completeTask()">Завершить</button>
+</div>
+
+<div class="card">
+<h3>🔐 Безопасность</h3>
+<p>Расшифруйте: IFMMP</p>
+<button onclick="completeTask()">Завершить</button>
+</div>
+
+<div class="card">
+<h3>🌐 Веб</h3>
+<p>Найдите ошибку: &lt;h1&gt;Привет&lt;/h2&gt;</p>
+<button onclick="completeTask()">Завершить</button>
+</div>
+
+<div class="card">
+<h3>📊 Аналитик</h3>
+<p>Среднее: 2,4,6,8</p>
+<button onclick="completeTask()">Завершить</button>
+</div>
+
+<div class="card">
+<button onclick="checkFinal()">Перейти к финалу</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
